@@ -1,0 +1,15 @@
+{
+  "name": "maker-room-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "An original BYOK AI product workshop with sandboxed previews and version history.",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "NODE_ENV=production node server.js",
+    "test": "node test/run.js"
+  },
+  "engines": {
+    "node": ">=16.17"
+  },
+  "license": "MIT"
+}

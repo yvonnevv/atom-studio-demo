@@ -1,0 +1,4 @@
+.DS_Store
+data/db.json
+data/db.json.tmp
+npm-debug.log*

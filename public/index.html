@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="从一份创作简报出发，把产品想法铸造成可运行网页。" />
+    <title>造物间 Maker Room · AI 网页工坊</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <header class="app-header">
+      <button class="brand" id="brand-button" type="button" aria-label="返回首页">
+        <span class="brand-mark">M/</span>
+        <span><b>造物间</b><small>MAKER ROOM</small></span>
+      </button>
+      <div class="header-actions">
+        <span class="engine-state" id="engine-state"><i></i><span>等待配置</span></span>
+        <button class="button ghost small" id="new-project-button" type="button">＋ 新作品</button>
+        <button class="button secondary small" id="settings-button" type="button">模型接入 ↗</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="landing" id="landing-view">
+        <div class="landing-grid">
+          <div class="brief-column">
+            <div class="issue-line"><span>ISSUE 01</span><span>IDEA → ARTIFACT</span></div>
+            <div class="hero-copy">
+              <p class="kicker">AI PRODUCT WORKSHOP</p>
+              <h1>别只描述想法。<br /><em>把它做出来。</em></h1>
+              <p>写下一份简报，交付一个真的能点、能用、能分享的网页作品。</p>
+            </div>
+
+            <form class="prompt-card" id="landing-form">
+              <div class="prompt-heading">
+                <label for="landing-prompt">01 / 创作简报</label>
+                <span>最多 4000 字</span>
+              </div>
+              <textarea
+                id="landing-prompt"
+                rows="6"
+                maxlength="4000"
+                placeholder="我想做一个……&#10;它主要给谁用？最重要的动作是什么？希望它看起来像什么？"
+                required
+              ></textarea>
+              <div class="prompt-footer">
+                <span><kbd>Enter</kbd> 开工 · <kbd>Shift</kbd> + <kbd>Enter</kbd> 换行</span>
+                <button class="generate-button" type="submit" aria-label="开始生成"><span>开始铸造</span> ↗</button>
+              </div>
+            </form>
+
+            <div class="suggestions" aria-label="示例需求">
+              <span>拿不准？试一个：</span>
+              <button type="button">带分类和图表的个人记账本</button>
+              <button type="button">番茄钟和待办清单</button>
+              <button type="button">可玩的贪吃蛇小游戏</button>
+              <button type="button">咖啡店落地页和预约表单</button>
+            </div>
+          </div>
+
+          <aside class="canvas-board" aria-label="创作画板">
+            <div class="board-topline"><span>LIVE CANVAS</span><i></i><span>READY</span></div>
+            <div class="board-note note-orange"><span>WHY</span><strong>一句话不是终点，<br />作品才是。</strong></div>
+            <div class="wire-window">
+              <header><span></span><span></span><span></span><b>preview.local</b></header>
+              <div class="wire-body">
+                <small>YOUR NEXT PRODUCT</small>
+                <strong>可运行，<br />不是效果图。</strong>
+                <div><span></span><span></span><span></span></div>
+              </div>
+            </div>
+            <div class="board-note note-paper"><span>BUILD LOG</span><ol><li>读懂你的简报</li><li>铸造完整代码</li><li>保存每次进化</li></ol></div>
+            <p class="board-caption">每次创作都有版本，每个版本都能成为新的起点。</p>
+          </aside>
+        </div>
+
+        <section class="manifesto-strip">
+          <span>NO PLACEHOLDER</span><b>真实交互</b><span>NO LOST WORK</span><b>版本留存</b><span>NO LOCK-IN</span><b>代码可带走</b>
+        </section>
+
+        <section class="evolution-section" aria-labelledby="evolution-title">
+          <div class="evolution-intro">
+            <span>DIFFERENT BY DESIGN / 作品进化链</span>
+            <h2 id="evolution-title">不止生成一次，<br />还要知道下一步怎么变好。</h2>
+            <p>造物间把“生成器”变成一组互相制衡的角色：一个负责创作，一个依据真实代码验收，再把问题变成下一版的修复指令。</p>
+            <strong>本地证据验收无需 API Key · 配置模型后自动升级为 AI 深度复核</strong>
+          </div>
+          <div class="evolution-flow" aria-label="作品进化工作流">
+            <article><span>01 / MAKE</span><b>创作 Agent</b><p>把自然语言简报铸造成可运行、可保存的单文件应用。</p></article>
+            <i aria-hidden="true">→</i>
+            <article><span>02 / CRITIC</span><b>独立验收官</b><p>扫描交互、响应式、持久化和可访问性，给出有代码证据的五维评分。</p></article>
+            <i aria-hidden="true">→</i>
+            <article><span>03 / EVOLVE</span><b>定向进化</b><p>一键把验收问题转成修复 Prompt，保留可用功能并生成新版本。</p></article>
+          </div>
+        </section>
+
+        <section class="projects-section" id="projects-section" hidden>
+          <div class="section-heading"><div><span>WORKS IN PROGRESS</span><h2>你的作品架</h2></div><span id="project-count"></span></div>
+          <div class="project-grid" id="project-grid"></div>
+        </section>
+      </section>
+
+      <section class="workspace" id="workspace-view" hidden>
+        <aside class="conversation-panel">
+          <div class="project-heading">
+            <button class="icon-button" id="back-button" type="button" aria-label="返回首页">←</button>
+            <div><span>ACTIVE WORK</span><h1 id="project-name">新作品</h1></div>
+            <button class="icon-button" id="project-menu-button" type="button" aria-label="项目操作">•••</button>
+          </div>
+          <div class="project-menu" id="project-menu" hidden>
+            <button id="rename-button" type="button">重命名项目</button>
+            <button id="delete-button" class="danger-text" type="button">删除项目</button>
+          </div>
+
+          <div class="timeline" id="version-list"></div>
+
+          <form class="iteration-form" id="iteration-form">
+            <label for="iteration-prompt">下一轮打磨</label>
+            <textarea
+              id="iteration-prompt"
+              rows="4"
+              maxlength="4000"
+              placeholder="例如：让首页更有杂志感，并增加数据导出"
+              required
+            ></textarea>
+            <div class="iteration-footer">
+              <span id="branch-hint">基于当前版本创建新版本</span>
+              <button class="send-button" id="iteration-submit" type="submit">发送 ↑</button>
+            </div>
+          </form>
+        </aside>
+
+        <section class="stage-panel">
+          <div class="stage-toolbar">
+            <div class="view-tabs" role="tablist">
+              <button class="active" data-view="preview" type="button" role="tab">预览</button>
+              <button data-view="code" type="button" role="tab">代码</button>
+            </div>
+            <div class="stage-status" id="stage-status"><i></i><span>准备就绪</span></div>
+            <div class="stage-actions">
+              <button class="button ghost small" id="copy-button" type="button">复制</button>
+              <button class="button ghost small" id="download-button" type="button">下载</button>
+              <button class="button audit small" id="audit-button" type="button">✦ AI 验收</button>
+              <button class="button primary small" id="share-button" type="button">交付作品</button>
+            </div>
+          </div>
+          <aside class="audit-panel" id="audit-panel" hidden>
+            <div class="audit-heading">
+              <div><span>DELIVERY CRITIC</span><h2>作品验收官</h2></div>
+              <button class="icon-button" id="audit-close-button" type="button" aria-label="关闭验收报告">×</button>
+            </div>
+            <div class="audit-loading" id="audit-loading" hidden>
+              <div class="audit-scanline"></div>
+              <strong>正在读代码和需求…</strong>
+              <p>验收官会结合真实代码证据，而不是只给主观评价。</p>
+            </div>
+            <div class="audit-empty" id="audit-empty">
+              <span>SECOND AGENT</span>
+              <h3>生成不是终点，<br />交付前先过一遍验收。</h3>
+              <p>从功能兑现、交互体验、移动端、数据持久化和可访问性五个维度检查当前版本。本地证据扫描无需模型，配置模型后会自动增加第二 Agent 深度复核。</p>
+              <button class="audit-run-button" id="audit-run-button" type="button">开始作品验收 ↗</button>
+            </div>
+            <div class="audit-report" id="audit-report" hidden>
+              <div class="audit-score-card">
+                <div><strong id="audit-overall">--</strong><span>/ 100</span></div>
+                <p><span id="audit-source">验收来源</span><b id="audit-verdict">等待验收</b></p>
+              </div>
+              <div class="audit-section"><h3>五维雷达</h3><div class="audit-dimensions" id="audit-dimensions"></div></div>
+              <div class="audit-section"><h3>亮点证据</h3><ul id="audit-highlights"></ul></div>
+              <div class="audit-section"><h3>优先修复</h3><div class="audit-issues" id="audit-issues"></div></div>
+              <button class="audit-repair-button" id="audit-repair-button" type="button">按报告一键修正 ↗</button>
+            </div>
+          </aside>
+          <div class="preview-shell" id="preview-shell">
+            <iframe
+              id="preview-frame"
+              title="生成应用预览"
+              sandbox="allow-scripts allow-forms allow-modals allow-downloads"
+            ></iframe>
+            <div class="empty-preview" id="empty-preview">
+              <div class="loader-orbit"><span></span></div>
+              <h2>工坊正在开工</h2>
+              <p>代码成型后，作品会装进右侧画框。</p>
+            </div>
+          </div>
+          <pre class="code-view" id="code-view" hidden><code id="code-output">// 等待生成…</code></pre>
+        </section>
+      </section>
+    </main>
+
+    <dialog class="settings-dialog" id="settings-dialog">
+      <form method="dialog" id="settings-form">
+        <div class="dialog-heading">
+          <div><span>BRING YOUR OWN KEY</span><h2>连接你的模型</h2></div>
+          <button class="icon-button" id="close-settings-button" type="button" aria-label="关闭">×</button>
+        </div>
+        <p class="privacy-note">API Key 仅保存在当前浏览器，通过本服务临时转发请求，不会写入数据库或日志。</p>
+        <label>服务商<select id="provider-select"></select></label>
+        <label>API Key<input id="api-key-input" type="password" autocomplete="off" spellcheck="false" required /></label>
+        <label>Base URL<input id="base-url-input" type="url" spellcheck="false" required /></label>
+        <label>模型<input id="model-input" list="model-options" spellcheck="false" required /><datalist id="model-options"></datalist></label>
+        <div class="dialog-footer">
+          <button class="button ghost" id="clear-settings-button" type="button">清除配置</button>
+          <div>
+            <button class="button secondary" id="test-settings-button" type="button">测试连接</button>
+            <button class="button primary" id="save-settings-button" type="button">保存设置</button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <script type="module" src="/app.js?v=2"></script>
+  </body>
+</html>

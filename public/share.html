@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="由造物间 Maker Room 铸造的网页作品" />
+    <title>造物间 · 分享作品</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="share-body">
+    <header class="share-header">
+      <a class="brand" href="/"><span class="brand-mark">M/</span><span><b>造物间</b><small>MAKER ROOM</small></span></a>
+      <div class="share-meta"><strong id="share-title">正在打开应用…</strong><span id="share-views"></span></div>
+      <a class="button primary small" href="/">开始我的作品</a>
+    </header>
+    <main class="shared-app-shell">
+      <iframe
+        id="shared-frame"
+        title="分享应用"
+        sandbox="allow-scripts allow-forms allow-modals allow-downloads"
+      ></iframe>
+      <div class="shared-error" id="shared-error" hidden><h1>作品无法打开</h1><p></p><a href="/">返回造物间</a></div>
+    </main>
+    <script type="module" src="/share.js?v=2"></script>
+  </body>
+</html>
